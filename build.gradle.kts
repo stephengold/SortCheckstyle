@@ -8,6 +8,10 @@ tasks.register("checkstyle") {
     dependsOn(":app:checkstyleMain")
     description = "Checks the style of all Java sourcecode."
 }
+tasks.register("ci") {
+    dependsOn("build", ":app:javadoc", "runGoogle", "runOpenJdk", "runPuppy", "runSelf", "runSun")
+    description = "Perform all continuous-integration checks."
+}
 tasks.register("run") {
     dependsOn(":app:run")
 }
