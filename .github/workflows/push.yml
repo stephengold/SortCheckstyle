@@ -16,7 +16,7 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v6
       - run: |
-          ./gradlew build javadoc runGoogle runOpenJdk runPuppy runSelf runSun \
+          ./gradlew ci \
             --console=plain --stacktrace
 
   Java21-Linux64:
@@ -30,7 +30,7 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v6
       - run: |
-          ./gradlew build javadoc runGoogle runOpenJdk runPuppy runSelf runSun \
+          ./gradlew ci \
             --console=plain --stacktrace
       - uses: actions/upload-artifact@v7
         with:
@@ -48,7 +48,7 @@ jobs:
           java-version: '27'
       - uses: gradle/actions/setup-gradle@v6
       - run: |
-          ./gradlew build javadoc runGoogle runOpenJdk runPuppy runSelf runSun \
+          ./gradlew ci \
             --console=plain --stacktrace
         shell: bash
       - uses: actions/upload-artifact@v7
